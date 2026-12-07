@@ -1,5 +1,6 @@
 import { Layout, Sidebar, SIDEBAR_COLLAPSIBLE, SIDEBAR_VARIANT } from "@racional/ui";
 import { QueryBoundary } from "@/lib/query-boundary";
+import { ASSET_LAYOUT_CLASS } from "@/modules/assets/constants/asset-detail";
 import { PortfolioDetailContent } from "@/modules/portfolios/detail/components/portfolio-detail-content";
 import { PortfolioDetailError } from "@/modules/portfolios/detail/components/portfolio-detail-error";
 import { PortfolioDetailSkeleton } from "@/modules/portfolios/detail/components/portfolio-detail-skeleton";
@@ -22,7 +23,8 @@ export function PortfolioDetailView({ portfolioId }: PortfolioDetailViewProps) {
           </Sidebar.Content>
         </Sidebar>
         <section className="flex min-w-0 flex-1 flex-col">
-          <Layout.Content>
+          {/* Prototipo: mismo contenedor que el detalle de una stock (ASSET_LAYOUT_CLASS.root) en vez de Layout.Content. */}
+          <div data-scroll-restoration-id="layout-content" className={ASSET_LAYOUT_CLASS.root}>
               <QueryBoundary
                 key={portfolioId}
                 fallback={<PortfolioDetailSkeleton />}
@@ -30,7 +32,7 @@ export function PortfolioDetailView({ portfolioId }: PortfolioDetailViewProps) {
               >
                 <PortfolioDetailContent portfolioId={portfolioId} />
               </QueryBoundary>
-          </Layout.Content>
+          </div>
         </section>
       </div>
     </Layout.Main>

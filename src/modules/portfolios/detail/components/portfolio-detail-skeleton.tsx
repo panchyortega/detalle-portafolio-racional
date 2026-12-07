@@ -1,11 +1,11 @@
 import { cn } from "@racional/ui";
-import { PAGE_WIDTH_CLASS } from "@/lib/page-width";
+import { ASSET_LAYOUT_CLASS } from "@/modules/assets/constants/asset-detail";
 
 export function PortfolioDetailSkeleton() {
   return (
-    <div className={PAGE_WIDTH_CLASS.container}>
-      <div className={cn(PAGE_WIDTH_CLASS.width, PAGE_WIDTH_CLASS.columns, "grid animate-pulse pt-6")}>
-        <div className="flex flex-col gap-8">
+    <div>
+      <div className={cn(ASSET_LAYOUT_CLASS.columns, "animate-pulse")}>
+        <div className={cn(ASSET_LAYOUT_CLASS.main, "flex flex-col gap-8")}>
           <div className="flex items-center gap-4">
             <span className="size-22 shrink-0 rounded-full bg-background-skeletons" />
             <div className="flex flex-col gap-3">
@@ -20,7 +20,7 @@ export function PortfolioDetailSkeleton() {
             ))}
           </div>
         </div>
-        <div className="flex flex-col gap-4">
+        <div className={cn(ASSET_LAYOUT_CLASS.aside, "flex-col gap-4 @4xl/asset:flex")}>
           <span className="h-6 w-32 rounded bg-background-skeletons" />
           {Array.from({ length: 3 }).map((_, index) => (
             <span key={index} className="h-16 w-full rounded-2xl bg-background-skeletons" />

@@ -1,6 +1,6 @@
 import { BANNER_PLACEMENT } from "@racional/api/banners";
 import { cn } from "@racional/ui";
-import { PAGE_WIDTH_CLASS } from "@/lib/page-width";
+import { ASSET_LAYOUT_CLASS } from "@/modules/assets/constants/asset-detail";
 import { PortfolioActionBar } from "@/modules/portfolios/detail/components/portfolio-action-bar";
 import { BannersSection } from "@/modules/banners/components/banners-section";
 import { PortfolioChartSection } from "@/modules/portfolios/detail/components/portfolio-chart-section";
@@ -15,8 +15,6 @@ import { usePortfolioDetailScreen } from "@/modules/portfolios/detail/hooks/use-
 import { OperationNarrowPanel } from "@/modules/portfolios/operations/components/operation-narrow-panel";
 import { OperationSidePanel } from "@/modules/portfolios/operations/components/operation-side-panel";
 
-const GRID_CLASS = cn(PAGE_WIDTH_CLASS.width, PAGE_WIDTH_CLASS.columns, "pt-6 lg:grid");
-
 export interface PortfolioDetailContentProps {
   portfolioId: string;
 }
@@ -27,7 +25,7 @@ export function PortfolioDetailContent({ portfolioId }: PortfolioDetailContentPr
   return (
     <>
       {operations.expanded ? (
-        <div className="lg:hidden">
+        <div className={ASSET_LAYOUT_CLASS.narrowOnly}>
           <OperationNarrowPanel
             portfolio={portfolio}
             operation={operations.operation}
@@ -36,9 +34,10 @@ export function PortfolioDetailContent({ portfolioId }: PortfolioDetailContentPr
           />
         </div>
       ) : null}
-      <div className={PAGE_WIDTH_CLASS.container}>
-        <div className={cn(GRID_CLASS, operations.expanded ? "hidden" : "grid")}>
-          <div className="flex min-w-0 flex-col gap-10">
+      {/* Prototipo: mismas columnas y anchos que el detalle de una stock (ASSET_LAYOUT_CLASS). */}
+      <div className={operations.expanded ? "hidden @4xl/asset:block" : "block"}>
+        <div className={ASSET_LAYOUT_CLASS.columns}>
+          <div className={cn(ASSET_LAYOUT_CLASS.main, "flex flex-col gap-10")}>
             {/* Prototipo: los alert van arriba de todo, antes del hero (propuesta, no existe en racional web). */}
             <BannersSection placement={BANNER_PLACEMENT.PORTFOLIO} types="alerts" />
             <PortfolioChartSection
@@ -46,7 +45,7 @@ export function PortfolioDetailContent({ portfolioId }: PortfolioDetailContentPr
               trailing={<PortfolioMenu portfolio={portfolio} onSelect={menu.select} />}
               onGoalClick={menu.openGoal}
             />
-            <div className="lg:hidden">
+            <div className={ASSET_LAYOUT_CLASS.narrowOnly}>
               <PortfolioActionBar portfolio={portfolio} onOpen={operations.open} />
             </div>
             {/* Prototipo: el 107 LIR pasa de BenefitBanners a la card "Beneficio tributario". */}
@@ -64,14 +63,12 @@ export function PortfolioDetailContent({ portfolioId }: PortfolioDetailContentPr
             <PortfolioMovements portfolioId={portfolio.id} />
             <PortfolioTips />
           </div>
-          <div className="flex min-w-0 flex-col gap-10">
-            <div className="hidden lg:block">
-              <OperationSidePanel
-                portfolio={portfolio}
-                operation={operations.operation}
-                onSelect={operations.select}
-              />
-            </div>
+          <div className={cn(ASSET_LAYOUT_CLASS.aside, "@4xl/asset:sticky @4xl/asset:top-6 @4xl/asset:self-start")}>
+            <OperationSidePanel
+              portfolio={portfolio}
+              operation={operations.operation}
+              onSelect={operations.select}
+            />
           </div>
         </div>
       </div>
