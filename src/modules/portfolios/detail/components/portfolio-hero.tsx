@@ -1,15 +1,14 @@
+import type { ReactNode } from "react";
 import type { PortfolioDetail } from "@racional/api/portfolios";
-import { Amount, Button, GrowthBadge, Heading, Text, TimestampLabel } from "@racional/ui";
+import { Amount, Heading, Text, TimestampLabel } from "@racional/ui";
 import { formatPercent } from "@/lib/format";
 import { QueryBoundary } from "@/lib/query-boundary";
-import { BalanceToggle } from "@/modules/balance-visibility/components/balance-toggle";
-import { HiddenBalancePerformance } from "@/modules/balance-visibility/components/hidden-balance-performance";
+import { MASKED_AMOUNT } from "@/modules/balance-visibility/constants/balance-visibility.constants";
 import { useBalanceHidden } from "@/modules/balance-visibility/store/balance-visibility.store";
-import { GoalProgressRing } from "@/modules/portfolios/components/goal-progress-ring/goal-progress-ring";
 import { PortfolioDetailImage } from "@/modules/portfolios/detail/components/portfolio-detail-image";
 import { PortfolioUpdatedAt } from "@/modules/portfolios/detail/components/portfolio-updated-at";
 import {
-  GOAL_RING_SIZE,
+  HERO_AVATAR_SIZE_PX,
   PORTFOLIO_DETAIL_COPY,
   type DetailPeriod,
 } from "@/modules/portfolios/detail/constants/portfolio-detail";
@@ -23,75 +22,82 @@ export interface PortfolioHeroProps {
   portfolio: PortfolioDetail;
   period: DetailPeriod;
   hover?: HoverSnapshot;
-  onGoalClick: () => void;
+  /** Ya no se usa: la meta se abre desde su card. */
+  onGoalClick?: () => void;
 }
 
-export function PortfolioHero({ portfolio, period, hover, onGoalClick }: PortfolioHeroProps) {
-  const hidden = useBalanceHidden();
-  const performance = portfolio.totalAmount > 0 ? performanceForPeriod(portfolio, period) : null;
-
-  const ring = (
-    <GoalProgressRing
-      size={GOAL_RING_SIZE}
-      progressPercent={portfolio.goalAmount ? (portfolio.goalProgress ?? 0) : null}
-    >
-      <PortfolioDetailImage portfolio={portfolio} />
-    </GoalProgressRing>
+function HeroFigure({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="flex min-w-0 flex-col gap-1">
+      <Text as="span" size="medium" variant="secondary">
+        {label}
+      </Text>
+      {children}
+    </div>
   );
+}
+
+// La meta ya no se muestra en el avatar (vive en la card de Meta): siempre imagen sola.
+function HeroAvatar({ portfolio }: { portfolio: PortfolioDetail }) {
+  return (
+    <span
+      className="flex size-(--avatar-size) shrink-0 items-center justify-center"
+      style={{ "--avatar-size": `${HERO_AVATAR_SIZE_PX}px` }}
+    >
+      <PortfolioDetailImage portfolio={portfolio} size="medium" />
+    </span>
+  );
+}
+
+// Depositado tiene ancho fijo (12rem) para que Ganancias no se mueva al hacer hover.
+export function PortfolioHero({ portfolio, period, hover }: PortfolioHeroProps) {
+  const hidden = useBalanceHidden();
+  const mask = (value: string) => (hidden ? MASKED_AMOUNT : value);
+  const funded = portfolio.totalAmount > 0;
+  const performance = funded ? (hover?.performance ?? performanceForPeriod(portfolio, period)) : null;
 
   return (
-    <div className="flex items-start gap-4 max-md:flex-col md:items-center">
-      <span className="hidden lg:flex">{ring}</span>
-      <span className="flex lg:hidden">
-        <Button
-          variant="plain"
-          size="bare"
-          aria-label={PORTFOLIO_DETAIL_COPY.goalTrigger}
-          onClick={onGoalClick}
-        >
-          {ring}
-        </Button>
-      </span>
-      <div className="flex min-w-0 flex-col gap-2">
-        <Heading as="h1" size="xxsmall">
-          {portfolio.portfolioName ?? PORTFOLIO_DETAIL_COPY.fallbackName}
-        </Heading>
-        {hidden ? (
-          <HiddenBalancePerformance gain={performance ?? undefined} />
-        ) : (
-          <>
-            <div className="flex items-center gap-3">
-              <Amount value={hover?.valueFormatted ?? portfolio.totalAmountFormatted} size="xlarge" />
-              {portfolio.totalAmount > 0 ? <BalanceToggle /> : null}
-            </div>
-            {performance ? (
-              <div className="flex flex-wrap items-center gap-2">
-                <Text as="span" size="small" variant="secondary">
-                  {gainLabelFor(period)}
-                </Text>
-                <Text
-                  as="span"
-                  size="small"
-                  variant={performance.percentage >= 0 ? "positive" : "negative"}
-                >
-                  {performance.amountFormatted}
-                </Text>
-                <GrowthBadge
-                  direction={performance.percentage >= 0 ? "up" : "down"}
-                  value={formatPercent(performance.percentage, { sign: "negative" })}
-                />
-              </div>
-            ) : null}
-          </>
-        )}
-        {hover ? (
-          <TimestampLabel>{hover.dateLabel}</TimestampLabel>
-        ) : (
-          <QueryBoundary fallback={null}>
-            <PortfolioUpdatedAt />
-          </QueryBoundary>
-        )}
+    <div className="flex min-w-0 flex-col gap-4">
+      <div className="flex flex-col gap-3">
+        <div className="flex items-center gap-3">
+          <HeroAvatar portfolio={portfolio} />
+          <Heading as="h1" size="xsmall">
+            {portfolio.portfolioName ?? PORTFOLIO_DETAIL_COPY.fallbackName}
+          </Heading>
+        </div>
+        {/* Monto y fecha comparten línea base. */}
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <Amount value={mask(hover?.valueFormatted ?? portfolio.totalAmountFormatted)} size="xlarge" />
+          {hover ? (
+            <TimestampLabel>{hover.dateLabel}</TimestampLabel>
+          ) : (
+            <QueryBoundary fallback={null}>
+              {/* Recién creado (sin saldo): solo el estado del mercado, sin fecha. */}
+              <PortfolioUpdatedAt date={funded ? "shown" : "hidden"} />
+            </QueryBoundary>
+          )}
+        </div>
       </div>
+      {funded ? (
+        <div className="grid grid-cols-[12rem_auto] gap-6">
+          <HeroFigure label={PORTFOLIO_DETAIL_COPY.deposited}>
+            <Text as="span" size="large">
+              {mask(hover?.depositedFormatted ?? portfolio.accumulatedInputAmountFormatted)}
+            </Text>
+          </HeroFigure>
+          {performance ? (
+            <HeroFigure label={gainLabelFor(period)}>
+              <Text
+                as="span"
+                size="large"
+                variant={performance.percentage >= 0 ? "positive" : "negative"}
+              >
+                {`${mask(performance.amountFormatted)} (${formatPercent(performance.percentage, { sign: "negative" })})`}
+              </Text>
+            </HeroFigure>
+          ) : null}
+        </div>
+      ) : null}
     </div>
   );
 }

@@ -1,5 +1,5 @@
 import { useMemo, type ReactNode } from "react";
-import { setScenario, useScenario } from "@/scenario/store";
+import { PORTFOLIO_KIND, setScenario, STAGE, useScenario } from "@/scenario/store";
 import type { PortfolioDetail } from "@racional/api/portfolios";
 import { PillTabs, SegmentedControl } from "@racional/ui";
 import { MASKED_AMOUNT } from "@/modules/balance-visibility/constants/balance-visibility.constants";
@@ -25,7 +25,12 @@ export interface PortfolioChartSectionProps {
 export function PortfolioChartSection({ portfolio, trailing, onGoalClick }: PortfolioChartSectionProps) {
   const panel = usePortfolioChartPanel(portfolio);
   // Prototipo: la pestaña Evolución/Estrategia también se controla desde el menú flotante.
-  const view = useScenario((state) => state.view) as DetailView;
+  // Personalizado recién creado: sin tabs, solo el gráfico de Estrategia.
+  const isNew = useScenario(
+    (state) => state.stage === STAGE.NEW && state.portfolio === PORTFOLIO_KIND.PERSONALIZED,
+  );
+  const selectedView = useScenario((state) => state.view) as DetailView;
+  const view = isNew ? DETAIL_VIEW.COMPOSITION : selectedView;
   const setView = (next: DetailView) => setScenario((state) => ({ ...state, view: next }));
   const isFuture = panel.period === DETAIL_PERIOD.FUTURE;
   const history = portfolio.restartEmpty && !isFuture ? "restarted" : "available";
@@ -54,12 +59,14 @@ export function PortfolioChartSection({ portfolio, trailing, onGoalClick }: Port
         <div className="shrink-0">{trailing}</div>
       </div>
       <div className="flex flex-col gap-4">
-        <PillTabs
-          options={DETAIL_VIEW_OPTIONS}
-          value={view}
-          onChange={setView}
-          label={PORTFOLIO_DETAIL_COPY.viewTabs}
-        />
+        {isNew ? null : (
+          <PillTabs
+            options={DETAIL_VIEW_OPTIONS}
+            value={view}
+            onChange={setView}
+            label={PORTFOLIO_DETAIL_COPY.viewTabs}
+          />
+        )}
         {view === DETAIL_VIEW.CHART ? (
           <>
               <PortfolioChartBody
@@ -80,6 +87,7 @@ export function PortfolioChartSection({ portfolio, trailing, onGoalClick }: Port
                 rangePercent={panel.rangePercent}
                 rangeValues={panel.rangeValues}
                 onFocusChange={panel.setHovered}
+                onRangeChange={panel.setRange}
               />
             {panel.periodsLoading ? (
               <div className="flex justify-center">

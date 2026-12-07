@@ -17,29 +17,44 @@ export type Stage = (typeof STAGE)[keyof typeof STAGE];
 export const VIEW = { CHART: "chart", COMPOSITION: "composition" } as const;
 export type View = (typeof VIEW)[keyof typeof VIEW];
 
+export const MARKET = { OPEN: "abierto", CLOSED: "cerrado" } as const;
+export type Market = (typeof MARKET)[keyof typeof MARKET];
+
+export const ALERT_TONE = { INFO: "info", SUCCESS: "success", WARNING: "warning", ERROR: "error" } as const;
+export type AlertTone = (typeof ALERT_TONE)[keyof typeof ALERT_TONE];
+
 export interface ScenarioState {
   portfolio: PortfolioKind;
   stage: Stage;
   goal: boolean;
-  promoBanners: boolean;
-  infoBanners: boolean;
+  // Banners con su nombre real en el código (BANNER_TYPE del BFF).
+  campaign: boolean;
+  alert: boolean;
+  alertTone: AlertTone;
+  proCta: boolean;
+  proCheckbox: boolean;
   hidden: boolean;
   view: View;
+  market: Market;
   dark: boolean;
 }
 
 export const DEFAULT_SCENARIO: ScenarioState = {
-  portfolio: PORTFOLIO_KIND.PERSONALIZED,
+  portfolio: PORTFOLIO_KIND.RECOMMENDED,
   stage: STAGE.ACTIVE,
   goal: true,
-  promoBanners: true,
-  infoBanners: true,
+  campaign: false,
+  alert: false,
+  alertTone: ALERT_TONE.INFO,
+  proCta: true,
+  proCheckbox: false,
   hidden: false,
   view: VIEW.CHART,
+  market: MARKET.OPEN,
   dark: false,
 };
 
-const BOOLEAN_KEYS = ["goal", "promoBanners", "infoBanners", "hidden", "dark"] as const;
+const BOOLEAN_KEYS = ["goal", "campaign", "alert", "proCta", "proCheckbox", "hidden", "dark"] as const;
 
 function readHash(): ScenarioState {
   if (typeof window === "undefined") return DEFAULT_SCENARIO;
@@ -53,6 +68,10 @@ function readHash(): ScenarioState {
   if (stage && Object.values(STAGE).includes(stage as Stage)) state.stage = stage as Stage;
   const view = params.get("vista");
   if (view === VIEW.CHART || view === VIEW.COMPOSITION) state.view = view;
+  const market = params.get("mercado");
+  if (market === MARKET.OPEN || market === MARKET.CLOSED) state.market = market;
+  const tone = params.get("alertTone");
+  if (tone && Object.values(ALERT_TONE).includes(tone as AlertTone)) state.alertTone = tone as AlertTone;
   for (const key of BOOLEAN_KEYS) {
     const value = params.get(key);
     if (value === "1") state[key] = true;
@@ -66,6 +85,8 @@ function writeHash(state: ScenarioState): void {
     portafolio: state.portfolio,
     estado: state.stage,
     vista: state.view,
+    mercado: state.market,
+    alertTone: state.alertTone,
   });
   for (const key of BOOLEAN_KEYS) params.set(key, state[key] ? "1" : "0");
   window.history.replaceState(null, "", `#${params.toString()}`);

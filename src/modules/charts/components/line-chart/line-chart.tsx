@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import type { ChartPoint } from "@tanstack/charts";
 import { Chart } from "@tanstack/charts/react/tooltip";
 import { cn, Text, type Currency } from "@racional/ui";
@@ -18,7 +19,7 @@ import type {
   LineChartLeadIn,
 } from "@/modules/charts/utils/line-chart-definition";
 import type { NiceScale } from "@/modules/charts/utils/nice-scale";
-import type { FullRangePerformance } from "@/modules/charts/utils/range-performance";
+import type { FullRangePerformance, RangePerformance } from "@/modules/charts/utils/range-performance";
 
 export interface LineChartProps {
   data: readonly LineChartDatum[];
@@ -43,6 +44,8 @@ export interface LineChartProps {
   fullRangePerformance?: FullRangePerformance;
   formatHoverLabel?: (point: LineChartDatum) => string;
   onFocusChange?: (point: LineChartDatum | null) => void;
+  /** Prototipo: avisa el rango seleccionado para reflejarlo fuera del chart (hero). */
+  onRangeChange?: (performance: RangePerformance | null) => void;
   height?: number | "container";
 }
 
@@ -69,6 +72,7 @@ export function LineChart({
   fullRangePerformance,
   formatHoverLabel,
   onFocusChange,
+  onRangeChange,
   height = LINE_CHART_HEIGHT_PX,
 }: LineChartProps) {
   const selectable = selection === "enabled";
@@ -80,6 +84,10 @@ export function LineChart({
   });
   const hoverLabel = useHoverDateLabel(labelled);
   const { performance, range } = chartRange;
+
+  useEffect(() => {
+    onRangeChange?.(performance);
+  }, [performance, onRangeChange]);
 
   const chart = useLineChartDefinition({
     points: data,

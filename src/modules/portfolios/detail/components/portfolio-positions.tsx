@@ -11,7 +11,6 @@ import { usePortfolioPositions } from "@/modules/portfolios/detail/hooks/use-por
 import { togglePositionsSort } from "@/modules/portfolios/detail/store/positions-sort.store";
 import { ariaSortFor, SortableHeader } from "@/modules/table-sort/components/sortable-header";
 import { PortfolioPositionTableRow } from "./portfolio-position-table-row";
-import { PortfolioProfileTiles } from "./portfolio-profile-tiles";
 
 export interface PortfolioPositionsProps {
   portfolio: PortfolioDetail;
@@ -26,7 +25,6 @@ export function PortfolioPositions({ portfolio }: PortfolioPositionsProps) {
       <hr className="border-border-primary" />
       <section className="flex flex-col gap-4">
         <Heading as="h3">{PORTFOLIO_DETAIL_COPY.investments}</Heading>
-        <PortfolioProfileTiles portfolio={portfolio} />
         <Table columns={POSITIONS_TABLE_COLUMNS} layout="auto" spacing="comfortable">
           <Table.Head>
             <tr>

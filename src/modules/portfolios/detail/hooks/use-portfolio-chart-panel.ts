@@ -15,12 +15,13 @@ import {
   type DetailPeriod,
 } from "@/modules/portfolios/detail/constants/portfolio-detail";
 import type { LineChartDatum } from "@/modules/charts/domain/line-chart-datum";
+import type { RangePerformance } from "@/modules/charts/utils/range-performance";
 import {
   detailPeriodOptions,
   hasChartHistory,
   isProjectable,
 } from "@/modules/portfolios/detail/utils/detail-period-options";
-import { hoverSnapshot } from "@/modules/portfolios/detail/utils/hover-snapshot";
+import { hoverSnapshot, rangeSnapshot } from "@/modules/portfolios/detail/utils/hover-snapshot";
 import { toPortfolioChartData } from "@/modules/portfolios/utils/to-portfolio-chart-data";
 
 type ContributionsLine = NonNullable<LineChartProps["contributions"]>;
@@ -43,6 +44,7 @@ export function usePortfolioChartPanel(portfolio: PortfolioDetail) {
   const hidden = useBalanceHidden();
   const [selectedPeriod, setSelectedPeriod] = useState<DetailPeriod>(DETAIL_PERIOD.ALL_TIME);
   const [hovered, setHovered] = useState<LineChartDatum | null>(null);
+  const [range, setRange] = useState<RangePerformance | null>(null);
   const history = usePortfolioChart(portfolio.id, DETAIL_PERIOD.ALL_TIME);
   const hasHistory = history.data ? hasChartHistory(history.data) : false;
   const historyStatus = chartStatusOf(history);
@@ -66,10 +68,14 @@ export function usePortfolioChartPanel(portfolio: PortfolioDetail) {
     period,
     setPeriod: (next: DetailPeriod) => {
       setHovered(null);
+      setRange(null);
       setSelectedPeriod(next);
     },
-    hover: hidden ? undefined : hoverSnapshot(hovered, period, formatDate),
+    hover: hidden
+      ? undefined
+      : (rangeSnapshot(range, period, formatDate) ?? hoverSnapshot(hovered, period, formatDate, data)),
     setHovered,
+    setRange,
     periodOptions,
     periodsLoading: historyStatus === "loading",
     data,

@@ -1,6 +1,14 @@
 import { useEffect } from "react";
 import { Icon, IconButton, Layout, RacionalLogo, Sidebar, SidebarProvider, Text } from "@racional/ui";
 import { PortfolioDetailView } from "@/modules/portfolios/detail/portfolio-detail-view";
+import {
+  HIDE_BALANCE_LABEL,
+  SHOW_BALANCE_LABEL,
+} from "@/modules/balance-visibility/constants/balance-visibility.constants";
+import {
+  toggleBalanceHidden,
+  useBalanceHidden,
+} from "@/modules/balance-visibility/store/balance-visibility.store";
 import { FloatingMenu } from "@/scenario/floating-menu";
 import { portfolioDetailFor } from "@/scenario/data";
 import { useScenario } from "@/scenario/store";
@@ -18,6 +26,21 @@ const NAV_ITEMS = [
 
 // Versión simplificada de modules/navigation/components/app-header.tsx:
 // la búsqueda, cotización y menú de usuario se representan con placeholders.
+// Ocultar saldo como control global del header (en racional web vive en cada pantalla).
+function HeaderBalanceToggle() {
+  const hidden = useBalanceHidden();
+  return (
+    <IconButton
+      variant="soft"
+      size="small"
+      icon={hidden ? "eye" : "eyeOff"}
+      iconSize="sm"
+      aria-label={hidden ? SHOW_BALANCE_LABEL : HIDE_BALANCE_LABEL}
+      onClick={toggleBalanceHidden}
+    />
+  );
+}
+
 function AppHeader() {
   return (
     <>
@@ -33,6 +56,7 @@ function AppHeader() {
         <div className="h-9 w-full max-w-md rounded-full bg-background-secondary max-lg:hidden" aria-hidden />
       </div>
       <div className="flex items-center gap-2 lg:gap-4">
+        <HeaderBalanceToggle />
         <span className="flex max-lg:hidden">
           <IconButton variant="soft" size="small" icon="gift" iconSize="sm" aria-label="Invita y gana" />
         </span>
@@ -73,7 +97,7 @@ export function App() {
   }, [state.dark]);
 
   return (
-    <SidebarProvider>
+    <SidebarProvider defaultOpen={false}>
       <Layout>
         <Layout.Header>
           <AppHeader />

@@ -1,8 +1,7 @@
 import { MOVEMENT_STATUS_FILTER, MOVEMENT_TYPE } from "@racional/api/movements";
-import { Currency, formatCurrency, RowButton, Text } from "@racional/ui";
+import { Button, Currency, formatCurrency, Text } from "@racional/ui";
 import { track } from "@/modules/analytics";
 import { useLiveMovements } from "@/modules/movements/hooks/use-live-movements";
-import { rowDate } from "@/modules/movements/utils/row-date";
 import {
   COMPLETED_DEPOSIT_TYPES,
   OPERATIONS_COPY,
@@ -25,9 +24,19 @@ export function LastDepositHint({ portfolioId, onRepeat }: LastDepositHintProps)
   if (!lastDeposit || lastDeposit.currency !== Currency.CLP) return null;
 
   return (
-    <div className="border-t border-border-primary pt-2">
-      <RowButton
-        variant="plain"
+    // Prototipo: "Último depósito" con el monto debajo y un botón Repetir a la derecha.
+    <div className="flex items-center gap-3 border-t border-border-primary pt-4">
+      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+        <Text as="span" size="small" variant="secondary">
+          {OPERATIONS_COPY.lastDeposit}
+        </Text>
+        <Text as="span" size="small" weight="medium">
+          {formatCurrency(lastDeposit.amount, lastDeposit.currency)}
+        </Text>
+      </span>
+      <Button
+        variant="secondary"
+        size="small"
         aria-label={OPERATIONS_COPY.repeatLastDepositLabel}
         onClick={() => {
           track("select_content", {
@@ -37,23 +46,8 @@ export function LastDepositHint({ portfolioId, onRepeat }: LastDepositHintProps)
           onRepeat(lastDeposit.amount);
         }}
       >
-        <span className="flex min-w-0 flex-1 flex-col">
-          <Text as="span" size="small">
-            {OPERATIONS_COPY.lastDeposit}
-          </Text>
-          <Text as="span" size="xsmall" variant="tertiary">
-            {rowDate(lastDeposit)}
-          </Text>
-        </span>
-        <span className="flex flex-col items-end">
-          <Text as="span" size="small" weight="medium">
-            {formatCurrency(lastDeposit.amount, lastDeposit.currency)}
-          </Text>
-          <Text as="span" size="xsmall" variant="tertiary">
-            {OPERATIONS_COPY.repeatLastDeposit}
-          </Text>
-        </span>
-      </RowButton>
+        {OPERATIONS_COPY.repeatLastDeposit}
+      </Button>
     </div>
   );
 }

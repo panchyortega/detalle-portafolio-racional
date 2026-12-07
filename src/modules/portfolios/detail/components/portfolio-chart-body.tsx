@@ -29,6 +29,7 @@ export interface PortfolioChartBodyProps {
   rangePercent: NonNullable<LineChartProps["rangePercent"]>;
   rangeValues: "shown" | "hidden";
   onFocusChange: NonNullable<LineChartProps["onFocusChange"]>;
+  onRangeChange?: LineChartProps["onRangeChange"];
 }
 
 export function PortfolioChartBody({
@@ -49,6 +50,7 @@ export function PortfolioChartBody({
   rangePercent,
   rangeValues,
   onFocusChange,
+  onRangeChange,
 }: PortfolioChartBodyProps) {
   let content: ReactNode = null;
   if (state === "loading") {
@@ -87,6 +89,7 @@ export function PortfolioChartBody({
         rangeValues={rangeValues}
         formatDate={formatDate}
         onFocusChange={onFocusChange}
+        onRangeChange={onRangeChange}
       />
     );
   }

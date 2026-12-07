@@ -41,7 +41,7 @@ export function PortfolioMenu({ portfolio, onSelect }: PortfolioMenuProps) {
         <IconButton
           variant="plain"
           size="sm"
-          icon="slidersHorizontal"
+          icon="ellipsis"
           iconSize="sm"
           aria-label={PORTFOLIO_MENU_COPY.trigger}
         />

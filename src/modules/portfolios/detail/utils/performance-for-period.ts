@@ -7,7 +7,7 @@ import {
 
 export function gainLabelFor(period: DetailPeriod): string {
   return period === DETAIL_PERIOD.ALL_TIME
-    ? PORTFOLIO_DETAIL_COPY.gainTotal
+    ? PORTFOLIO_DETAIL_COPY.gains
     : `${PORTFOLIO_DETAIL_COPY.gain} ${period}`;
 }
 

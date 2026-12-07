@@ -6,7 +6,7 @@ import type { MarketQuote } from "@racional/api/market";
 import type { RecentMovement } from "@racional/api/movements";
 import type { PortfolioChart, PortfolioDetail, PortfolioSummary, PortfolioTips } from "@racional/api/portfolios";
 import { Currency, formatCurrency } from "@racional/ui";
-import { PORTFOLIO_KIND, STAGE, type ScenarioState } from "./store";
+import { MARKET, PORTFOLIO_KIND, STAGE, type AlertTone, type ScenarioState } from "./store";
 
 const clp = (amount: number) => formatCurrency(Math.round(amount), Currency.CLP);
 const signedClp = (amount: number) => `${amount >= 0 ? "+" : "-"}${clp(Math.abs(amount))}`;
@@ -34,6 +34,79 @@ const PRO_PORTFOLIOS_CAMPAIGN_BANNER: Banner = {
   action: { kind: "route", value: "/(subscription)/pro-portfolios-campaign" },
 };
 
+// Hoy el BFF solo manda pro_cta al placement "portfolio". Para ver los demás tipos se usan
+// copys reales de otros placements (indicado en cada uno) o placeholders si el copy es dinámico.
+
+// Campaign: título/mensaje/imagen vienen de Firestore (campaign-banner.source.ts) → placeholder.
+const CAMPAIGN_BANNER: Banner = {
+  id: "campaign-prototipo",
+  type: "campaign",
+  placements: ["portfolio"],
+  content: {
+    title: "[Título de campaña · Firestore, no verificado]",
+    message: "[Mensaje de campaña · no verificado]",
+    bgImage: null,
+    textColor: null,
+  },
+  action: { kind: "none", value: "" },
+};
+
+// Pro checkbox: withdrawal-usd-pro-banner.source.ts (placement withdrawal_usd).
+const PRO_CHECKBOX_BANNER: Banner = {
+  id: "withdrawal-usd-pro",
+  type: "pro_checkbox",
+  placements: ["portfolio"],
+  content: {
+    title: "Ahorra $9.200/mes en promedio",
+    message: "por ser Pro, al cambiar dólares",
+    label: "Quiero recibir mi retiro al instante con Racional PRO",
+  },
+  action: { kind: "none", value: "" },
+};
+
+const alertBanner = (id: string, variant: AlertTone, title: string, message: string, actionLabel: string): Banner => ({
+  id,
+  type: "alert",
+  placements: ["portfolio"],
+  content: { title, message, actionLabel, variant, dismissible: true },
+  action: { kind: "none", value: "" },
+});
+
+// Alert: un copy real por tono, de otros placements del BFF. Success no tiene ninguno → placeholder.
+const ALERT_BANNERS: Record<AlertTone, Banner> = {
+  // restart-banner.source.ts (home)
+  info: alertBanner(
+    "restart-banner",
+    "info",
+    "Tu historial parte desde tu retiro",
+    "Retiraste todo el 5 dic 2026, así que desde ese día tu rentabilidad y tus gráficos parten de cero. Puedes cambiarlo en Preferencias.",
+    "Ir a Preferencias",
+  ),
+  success: alertBanner(
+    "alert-success-prototipo",
+    "success",
+    "[Título alert success · no verificado]",
+    "[Mensaje · no hay alert success en el BFF]",
+    "[Acción]",
+  ),
+  // subscription-status-banner.source.ts (my_subscription)
+  warning: alertBanner(
+    "subscription-awaiting-payment-method",
+    "warning",
+    "Agrega una tarjeta para seguir con Pro",
+    "Tu mes gratis dura hasta el 5 ene. Con una tarjeta, el primer cobro es ese día y sigues con todos tus beneficios Pro.",
+    "Agregar tarjeta",
+  ),
+  // subscription-status-banner.source.ts (my_subscription)
+  error: alertBanner(
+    "subscription-failed-payment",
+    "error",
+    "Tu pago fue rechazado",
+    "No pudimos procesar el cobro de tu suscripción. Actualiza tu medio de pago para mantener tus beneficios Pro.",
+    "Actualizar medio de pago",
+  ),
+};
+
 // Los tips vienen de Firestore (no están en el código): se muestran como placeholder.
 const TIPS: PortfolioTips = {
   tips: [1, 2, 3].map((n) => ({
@@ -56,14 +129,20 @@ interface Holding {
   art107?: boolean;
 }
 
+// Caja: racional-bff-api exige mínimo 0,5% de CASH en toda estrategia
+// (constants/portfolios/strategy-validation.constants.ts → CASH_MINIMUM_PERCENTAGE).
+const CASH: Holding = { assetId: "CASH", target: 0.5, price: 1, dayPercent: 0 };
+
 const PERSONALIZED_HOLDINGS: Holding[] = [
-  { assetId: "BCI", assetName: "Banco de Crédito e Inversiones", target: 100, price: 31_250, dayPercent: 0.84, art107: true },
+  { assetId: "BCI", assetName: "Banco de Crédito e Inversiones", target: 99.5, price: 31_250, dayPercent: 0.84, art107: true },
+  CASH,
 ];
 
 const RECOMMENDED_HOLDINGS: Holding[] = [
   { assetId: "CFIETFGE", target: 55, price: 1_842, dayPercent: 0.42 },
   { assetId: "CFMDIVO", target: 25, price: 2_315, dayPercent: -0.18, art107: true },
-  { assetId: "CFIETFCC", target: 20, price: 1_203, dayPercent: 0.05 },
+  { assetId: "CFIETFCC", target: 19.5, price: 1_203, dayPercent: 0.05 },
+  CASH,
 ];
 
 const BASE = {
@@ -149,7 +228,9 @@ export function portfolioDetailFor(state: ScenarioState): PortfolioDetail {
   const composition = active
     ? base.holdings.map((holding, index) => {
         // Pequeña desviación respecto de la estrategia para que se vea real.
-        const drift = base.holdings.length > 1 ? (index === 0 ? 1.2 : -1.2 / (base.holdings.length - 1)) : 0;
+        const invested = base.holdings.filter((h) => h.assetId !== "CASH").length;
+        const drift =
+          holding.assetId === "CASH" || invested < 2 ? 0 : index === 0 ? 1.2 : -1.2 / (invested - 1);
         const percentage = holding.target + drift;
         const amount = (ACTIVE.total * percentage) / 100;
         return {
@@ -158,7 +239,7 @@ export function portfolioDetailFor(state: ScenarioState): PortfolioDetail {
           amount,
           amountFormatted: clp(amount),
           percentage,
-          amountOfShares: amount / holding.price,
+          amountOfShares: holding.assetId === "CASH" ? undefined : amount / holding.price,
         };
       })
     : [];
@@ -174,7 +255,7 @@ export function portfolioDetailFor(state: ScenarioState): PortfolioDetail {
     ...amounts,
     composition,
     strategicPortfolioComposition: { portfolio: strategic },
-    benefits: state.infoBanners && base.holdings.some((holding) => holding.art107) ? [BENEFIT_107_LIR] : [],
+    benefits: base.holdings.some((holding) => holding.art107) ? [BENEFIT_107_LIR] : [],
     canDelete: state.stage === STAGE.NEW,
     canArchive: active,
     createdAtYear: 2026,
@@ -307,8 +388,13 @@ export function movementsFor(state: ScenarioState): RecentMovement[] {
 // --- Banners, tips, resumen y precios ---
 
 export function bannersFor(state: ScenarioState, placement: string): Banner[] {
-  if (placement !== "portfolio" || !state.promoBanners) return [];
-  return [PRO_PORTFOLIOS_CAMPAIGN_BANNER];
+  if (placement !== "portfolio") return [];
+  return [
+    state.alert ? ALERT_BANNERS[state.alertTone] : null,
+    state.campaign ? CAMPAIGN_BANNER : null,
+    state.proCta ? PRO_PORTFOLIOS_CAMPAIGN_BANNER : null,
+    state.proCheckbox ? PRO_CHECKBOX_BANNER : null,
+  ].filter((banner): banner is Banner => banner !== null);
 }
 
 export function tipsFor(): PortfolioTips {
@@ -331,15 +417,15 @@ export function investmentSummaryFor(state: ScenarioState): InvestmentSummary {
               ? { Inicio: { percentage: detail.profitPercentage, amount: detail.profitAmount, amountFormatted: detail.profitAmountFormatted } }
               : undefined,
         },
-        isMarketOpen: true,
-        updatedAtLabel: "[no verificado]",
+        isMarketOpen: state.market === MARKET.OPEN,
+        updatedAtLabel: "Hoy",
       },
     },
   };
 }
 
 export function quotesFor(state: ScenarioState): Map<string, MarketQuote> {
-  const holdings = BASE[state.portfolio].holdings;
+  const holdings = BASE[state.portfolio].holdings.filter((holding) => holding.assetId !== "CASH");
   return new Map(
     holdings.map((holding) => [
       `${holding.assetId}.CL`,

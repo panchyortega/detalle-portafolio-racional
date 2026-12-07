@@ -89,7 +89,36 @@ export const POSITIONS_TABLE_COPY = {
 
 export const GOAL_RING_SIZE = 68;
 
+// Avatar del hero del prototipo: mismo tamaño que PortfolioAvatar (PORTFOLIO_AVATAR_SIZE_PX).
+export const HERO_AVATAR_SIZE_PX = 36;
+
 export const GOAL_SUMMARY_RING_SIZE = 240;
+
+// Card de meta del prototipo: tamaño lg del Avatar de @racional/ui (size-10 = 40px).
+export const GOAL_CARD_RING_SIZE = 40;
+
+// Cards bajo la meta (prototipo), con la estructura de EtfHighlightCard.
+// Copys PROVISORIOS: falta definirlos con diseño/producto.
+export const HIGHLIGHT_TILES_COPY = {
+  label: "Lo clave de este Portafolio",
+  help: (label: string) => `Qué significa ${label.toLowerCase()}`,
+  risk: "Riesgo",
+  riskCaption: "Nivel de riesgo de tu estrategia",
+  riskPersonalized: "Personalizado",
+  riskPersonalizedCaption: "Tú eliges cómo se distribuye",
+  riskHelp: "Qué tanto puede subir y bajar tu Portafolio. A mayor riesgo, más variación en el corto plazo.",
+  taxBenefit: "Beneficio tributario",
+  taxBenefitValue: "0% impuesto",
+  taxBenefitCaption: "Al vender desde 2027",
+  taxBenefitBadge: "107 LIR",
+  taxBenefitHelp: "Con el 107 LIR no pagas impuesto sobre tus ganancias al vender desde 2027.",
+  commission: "Comisión",
+  // portfolios-commission.constants.ts (BFF): Free 1% anual, Pro 0,35% anual.
+  // Por millón al mes: 1.000.000 × 1% / 12 ≈ 833 y 1.000.000 × 0,35% / 12 ≈ 292.
+  commissionValue: "1% anual",
+  commissionCaption: "CLP 833 mensual por cada millón en el Portafolio, y solo CLP 292 con Pro",
+  commissionHelp: "Lo que cobra Racional cada año por administrar tu Portafolio.",
+} as const;
 
 export const MIN_FUNDED_AMOUNT_CLP = 1;
 
@@ -99,6 +128,9 @@ export const PORTFOLIO_DETAIL_COPY = {
   currency: "CLP",
   gain: "Ganancia",
   gainTotal: "Ganancia total",
+  // Copy del hero de referencia que entregó diseño (no está en racional web).
+  gains: "Ganancias",
+  deposited: "Depositado",
   viewTabs: "Vista del Portafolio",
   investmentsLine: "Valor inversión",
   depositsLine: "Depósitos netos",
