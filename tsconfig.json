@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "verbatimModuleSyntax": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "types": ["vite/client", "node"],
+    "paths": {
+      "@/*": ["./src/*"],
+      "@racional/ui": ["./src/ui/index.ts"],
+      "@racional/api/*": ["./src/api/*/index.ts"],
+      "@tanstack/react-router": ["./src/shims/router.tsx"]
+    }
+  },
+  "include": ["src", "vite.config.ts"]
+}

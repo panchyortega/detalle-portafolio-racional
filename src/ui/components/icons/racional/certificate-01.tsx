@@ -1,0 +1,13 @@
+import type { ComponentProps } from "react";
+
+export function Certificate01Icon({ strokeWidth = 1.75, ...props }: ComponentProps<"svg">) {
+  return (
+    <svg
+      viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={strokeWidth}
+      strokeLinecap="round" strokeLinejoin="round" xmlns="http://www.w3.org/2000/svg"
+      {...props}
+    >
+      <path d="M4.33333 13.3333H3.33333C2.59695 13.3333 2 12.7364 2 12V2.66667C2 1.93029 2.59695 1.33333 3.33333 1.33333H12.6667C13.403 1.33333 14 1.93029 14 2.66667V12C14 12.7364 13.403 13.3333 12.6667 13.3333H11.6667M8 12.6667C9.10457 12.6667 10 11.7712 10 10.6667C10 9.5621 9.10457 8.66667 8 8.66667C6.89543 8.66667 6 9.5621 6 10.6667C6 11.7712 6.89543 12.6667 8 12.6667ZM8 12.6667L8.01429 12.6665L5.88578 14.795L4.00016 12.9094L6.0131 10.8965M8 12.6667L10.1285 14.795L12.0142 12.9094L10.0012 10.8965M6 4H10M4.66667 6.33333H11.3333" />
+    </svg>
+  );
+}

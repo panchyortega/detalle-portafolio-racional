@@ -1,0 +1,480 @@
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --animate-stream-in: stream-in 400ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  --animate-shimmer-text: shimmer-text 1.4s linear infinite;
+  --animate-glow-dot-pulse: glow-dot-pulse 1.6s ease-in-out infinite;
+  --animate-glow-dot-halo: glow-dot-halo 1.6s ease-in-out infinite;
+  --animate-flash-positive: flash-positive 700ms ease-out;
+  --animate-flash-negative: flash-negative 700ms ease-out;
+  --animate-shake: shake 400ms ease-in-out;
+  --text-paragraph-large: 18px;
+  --text-paragraph-large--line-height: 28px;
+  --text-paragraph-large--font-weight: 400;
+  --text-paragraph-medium: 16px;
+  --text-paragraph-medium--line-height: 24px;
+  --text-paragraph-medium--font-weight: 400;
+  --text-paragraph-small: 14px;
+  --text-paragraph-small--line-height: 20px;
+  --text-paragraph-small--font-weight: 400;
+  --text-paragraph-xsmall: 12px;
+  --text-paragraph-xsmall--line-height: 20px;
+  --text-paragraph-xsmall--font-weight: 400;
+  --text-label-large: 18px;
+  --text-label-large--line-height: 24px;
+  --text-label-large--font-weight: 500;
+  --text-label-medium: 16px;
+  --text-label-medium--line-height: 20px;
+  --text-label-medium--font-weight: 500;
+  --text-label-small: 14px;
+  --text-label-small--line-height: 16px;
+  --text-label-small--font-weight: 500;
+  --text-label-xsmall: 12px;
+  --text-label-xsmall--line-height: 16px;
+  --text-label-xsmall--font-weight: 500;
+  --text-heading-xxlarge: 40px;
+  --text-heading-xxlarge--line-height: 52px;
+  --text-heading-xlarge: 36px;
+  --text-heading-xlarge--line-height: 44px;
+  --text-heading-large: 32px;
+  --text-heading-large--line-height: 40px;
+  --text-heading-medium: 28px;
+  --text-heading-medium--line-height: 36px;
+  --text-heading-small: 24px;
+  --text-heading-small--line-height: 32px;
+  --text-heading-xsmall: 20px;
+  --text-heading-xsmall--line-height: 28px;
+  --text-heading-xxsmall: 18px;
+  --text-heading-xxsmall--line-height: 24px;
+  --text-display-large: 96px;
+  --text-display-large--line-height: 112px;
+  --text-display-large--font-weight: 700;
+  --text-display-medium: 52px;
+  --text-display-medium--line-height: 64px;
+  --text-display-medium--font-weight: 700;
+  --text-display-small: 44px;
+  --text-display-small--line-height: 52px;
+  --text-display-small--font-weight: 700;
+  --text-display-xsmall: 36px;
+  --text-display-xsmall--line-height: 44px;
+  --text-display-xsmall--font-weight: 700;
+  --color-chart-money-positive: #FF85C0;
+  --color-chart-money-negative: #A3B2BD;
+}
+
+:root {
+  --background-primary: #FFFFFF;
+  --background-secondary: #F4F6F7;
+  --background-tertiary: #E2E7EB;
+  --background-disabled: #F4F6F7;
+  --background-inverse-primary: #000000;
+  --background-inverse-secondary: #181A1C;
+  --background-inverse-disabled: #181A1C;
+  --background-stocks: #691FFF;
+  --background-stocks-light: #F4F2FF;
+  --background-money: #FFB6D9;
+  --background-money-light: #FFF3F9;
+  --background-brand: #D1FCF2;
+  --background-brand-dark: #03302E;
+  --background-negative: #FEF2F2;
+  --background-positive: #EBFEF4;
+  --background-portfolio: #12BAA5;
+  --background-warning: #FFFBEB;
+  --background-neutral: #F4F6F7;
+  --background-overlay: #00000099;
+  --background-hover: #E2E7EB;
+  --background-pressed: #C9D2D8;
+  --background-selected: #F4F2FF;
+  --background-focus: #EBE7FF;
+  --background-info: #F4F2FF;
+  --background-skeletons: #E2E7EB;
+  --content-primary: #000000;
+  --content-secondary: #4E5D6C;
+  --content-tertiary: #5A6E80;
+  --content-placeholder: #768B9A;
+  --content-inverse-primary: #FFFFFF;
+  --content-inverse-secondary: #A3B2BD;
+  --content-stocks: #691FFF;
+  --content-money: #FF85C0;
+  --content-brand: #0E776D;
+  --content-disabled: #A3B2BD;
+  --content-inverse-disabled: #434E5B;
+  --content-negative: #B91C1C;
+  --content-positive: #007C52;
+  --content-positive-muted: #0E6B4A;
+  --chart-donut: #6AEBB1;
+  --chart-donut-dimmed: #3C444E;
+  --chart-deposit: #12BAA5;
+  --chart-investments: #2BD6BE;
+  --movement-deposit: #12BAA5;
+  --movement-withdrawal: #F540E6;
+  --movement-buy: #691FFF;
+  --content-warning: #B0520D;
+  --content-link: #3C444E;
+  --content-link-hover: #363C43;
+  --content-info: #6116EB;
+  --border-primary: #E2E7EB;
+  --border-secondary: #C9D2D8;
+  --border-tertiary: #F4F6F7;
+  --border-strong: #A3B2BD;
+  --border-hover: #C9D2D8;
+  --border-focus: #000000;
+  --border-selected: #000000;
+  --border-brand-money: #FFB6D9;
+  --border-brand-stocks: #691FFF;
+  --border-error: #D32222;
+  --border-positive: #00A86B;
+  --border-warning: #EF9A11;
+  --border-info: #9C80FF;
+  --border-inverse: #FFFFFF;
+  --border-disabled: #E2E7EB;
+  --button-primary-default: #000000;
+  --button-primary-hover: #363C43;
+  --button-primary-pressed: #3C444E;
+  --button-primary-disabled: #F4F6F7;
+  --button-primary-content-disabled: #A3B2BD;
+  --button-secondary-default: #F4F6F7;
+  --button-secondary-hover: #E2E7EB;
+  --button-secondary-pressed: #C9D2D8;
+  --button-secondary-disabled: #F4F6F7;
+  --button-tertiary-default: #E2E7EB;
+  --button-tertiary-hover: #C9D2D8;
+  --button-tertiary-pressed: #A3B2BD;
+  --button-tertiary-disabled: #F4F6F7;
+  --button-outlined-default: transparent;
+  --button-outlined-hover: #F4F6F7;
+  --button-outlined-pressed: #E2E7EB;
+  --button-outlined-disabled: transparent;
+  --input-primary: #F4F6F7;
+  --input-secondary: #E2E7EB;
+  --glass-fill-subtle: rgba(0, 0, 0, 0.04);
+  --glass-border-subtle: rgba(0, 0, 0, 0.08);
+  --glass-divider: rgba(0, 0, 0, 0.06);
+}
+
+.dark {
+  --background-primary: #000000;
+  --background-secondary: #181A1C;
+  --background-tertiary: #363C43;
+  --background-disabled: #181A1C;
+  --background-inverse-primary: #FFFFFF;
+  --background-inverse-secondary: #F4F6F7;
+  --background-inverse-disabled: #F4F6F7;
+  --background-stocks: #7E4DFF;
+  --background-stocks-light: #5112C5;
+  --background-money: #FF5EAC;
+  --background-money-light: #9B004B;
+  --background-brand: #03302E;
+  --background-brand-dark: #D1FCF2;
+  --background-negative: #450A0A;
+  --background-positive: #012D21;
+  --background-portfolio: #12BAA5;
+  --background-warning: #431905;
+  --background-neutral: #363C43;
+  --background-overlay: #000000CC;
+  --background-hover: #363C43;
+  --background-pressed: #3C444E;
+  --background-selected: #4311A1;
+  --background-focus: #5112C5;
+  --background-info: #4311A1;
+  --background-skeletons: #363C43;
+  --content-primary: #FFFFFF;
+  --content-secondary: #A3B2BD;
+  --content-tertiary: #768B9A;
+  --content-placeholder: #5A6E80;
+  --content-inverse-primary: #000000;
+  --content-inverse-secondary: #4E5D6C;
+  --content-stocks: #9C80FF;
+  --content-money: #FF85C0;
+  --content-brand: #5CECD2;
+  --content-disabled: #363C43;
+  --content-inverse-disabled: #A3B2BD;
+  --content-negative: #EF4444;
+  --content-positive: #2FD891;
+  --content-positive-muted: #13875D;
+  --chart-donut: #6AEBB1;
+  --chart-donut-dimmed: #3C444E;
+  --chart-deposit: #12BAA5;
+  --chart-investments: #2BD6BE;
+  --movement-deposit: #2BD6BE;
+  --movement-withdrawal: #F540E6;
+  --movement-buy: #7E4DFF;
+  --content-warning: #F6BC2F;
+  --content-link: #E2E7EB;
+  --content-link-hover: #C9D2D8;
+  --content-info: #BDAEFF;
+  --border-primary: #363C43;
+  --border-secondary: #3C444E;
+  --border-tertiary: #181A1C;
+  --border-strong: #5A6E80;
+  --border-hover: #434E5B;
+  --border-focus: #FFFFFF;
+  --border-selected: #F0FDFA;
+  --border-brand-money: #FF5EAC;
+  --border-brand-stocks: #691FFF;
+  --border-error: #F87171;
+  --border-positive: #2FD891;
+  --border-warning: #F6BC2F;
+  --border-info: #BDAEFF;
+  --border-inverse: #000000;
+  --border-disabled: #363C43;
+  --button-primary-default: #FFFFFF;
+  --button-primary-hover: #E2E7EB;
+  --button-primary-pressed: #C9D2D8;
+  --button-primary-disabled: #FFFFFF;
+  --button-primary-content-disabled: #A3B2BD;
+  --button-secondary-default: #181A1C;
+  --button-secondary-hover: #363C43;
+  --button-secondary-pressed: #3C444E;
+  --button-secondary-disabled: #181A1C;
+  --button-tertiary-default: #363C43;
+  --button-tertiary-hover: #3C444E;
+  --button-tertiary-pressed: #434E5B;
+  --button-tertiary-disabled: #181A1C;
+  --button-outlined-default: transparent;
+  --button-outlined-hover: #181A1C;
+  --button-outlined-pressed: #363C43;
+  --button-outlined-disabled: transparent;
+  --input-primary: #181A1C;
+  --input-secondary: #363C43;
+  --glass-fill-subtle: rgba(255, 255, 255, 0.06);
+  --glass-border-subtle: rgba(255, 255, 255, 0.1);
+  --glass-divider: rgba(255, 255, 255, 0.08);
+}
+
+@theme inline {
+  --color-sidebar: var(--background-primary);
+  --color-sidebar-foreground: var(--content-primary);
+  --color-sidebar-border: var(--border-primary);
+  --color-background-primary: var(--background-primary);
+  --color-background-secondary: var(--background-secondary);
+  --color-background-tertiary: var(--background-tertiary);
+  --color-background-disabled: var(--background-disabled);
+  --color-background-portfolio: var(--background-portfolio);
+  --color-background-inverse-primary: var(--background-inverse-primary);
+  --color-background-inverse-secondary: var(--background-inverse-secondary);
+  --color-background-inverse-disabled: var(--background-inverse-disabled);
+  --color-background-stocks: var(--background-stocks);
+  --color-background-stocks-light: var(--background-stocks-light);
+  --color-background-money: var(--background-money);
+  --color-background-money-light: var(--background-money-light);
+  --color-background-brand: var(--background-brand);
+  --color-background-brand-dark: var(--background-brand-dark);
+  --color-background-negative: var(--background-negative);
+  --color-background-positive: var(--background-positive);
+  --color-background-warning: var(--background-warning);
+  --color-background-neutral: var(--background-neutral);
+  --color-background-overlay: var(--background-overlay);
+  --color-background-hover: var(--background-hover);
+  --color-background-pressed: var(--background-pressed);
+  --color-background-selected: var(--background-selected);
+  --color-background-focus: var(--background-focus);
+  --color-background-info: var(--background-info);
+  --color-background-skeletons: var(--background-skeletons);
+  --color-content-primary: var(--content-primary);
+  --color-content-secondary: var(--content-secondary);
+  --color-content-tertiary: var(--content-tertiary);
+  --color-content-placeholder: var(--content-placeholder);
+  --color-content-inverse-primary: var(--content-inverse-primary);
+  --color-content-inverse-secondary: var(--content-inverse-secondary);
+  --color-content-stocks: var(--content-stocks);
+  --color-content-money: var(--content-money);
+  --color-content-brand: var(--content-brand);
+  --color-content-disabled: var(--content-disabled);
+  --color-content-inverse-disabled: var(--content-inverse-disabled);
+  --color-content-negative: var(--content-negative);
+  --color-content-positive: var(--content-positive);
+  --color-content-positive-muted: var(--content-positive-muted);
+  --color-chart-donut: var(--chart-donut);
+  --color-chart-donut-dimmed: var(--chart-donut-dimmed);
+  --color-chart-deposit: var(--chart-deposit);
+  --color-chart-investments: var(--chart-investments);
+  --color-movement-deposit: var(--movement-deposit);
+  --color-movement-withdrawal: var(--movement-withdrawal);
+  --color-movement-buy: var(--movement-buy);
+  --color-content-warning: var(--content-warning);
+  --color-content-link: var(--content-link);
+  --color-content-link-hover: var(--content-link-hover);
+  --color-content-info: var(--content-info);
+  --color-border-primary: var(--border-primary);
+  --color-border-secondary: var(--border-secondary);
+  --color-border-tertiary: var(--border-tertiary);
+  --color-border-strong: var(--border-strong);
+  --color-border-hover: var(--border-hover);
+  --color-border-focus: var(--border-focus);
+  --color-border-selected: var(--border-selected);
+  --color-border-brand-money: var(--border-brand-money);
+  --color-border-brand-stocks: var(--border-brand-stocks);
+  --color-border-error: var(--border-error);
+  --color-border-positive: var(--border-positive);
+  --color-border-warning: var(--border-warning);
+  --color-border-info: var(--border-info);
+  --color-border-inverse: var(--border-inverse);
+  --color-border-disabled: var(--border-disabled);
+  --color-button-primary-default: var(--button-primary-default);
+  --color-button-primary-hover: var(--button-primary-hover);
+  --color-button-primary-pressed: var(--button-primary-pressed);
+  --color-button-primary-disabled: var(--button-primary-disabled);
+  --color-button-primary-content-disabled: var(--button-primary-content-disabled);
+  --color-button-secondary-default: var(--button-secondary-default);
+  --color-button-secondary-hover: var(--button-secondary-hover);
+  --color-button-secondary-pressed: var(--button-secondary-pressed);
+  --color-button-secondary-disabled: var(--button-secondary-disabled);
+  --color-button-tertiary-default: var(--button-tertiary-default);
+  --color-button-tertiary-hover: var(--button-tertiary-hover);
+  --color-button-tertiary-pressed: var(--button-tertiary-pressed);
+  --color-button-tertiary-disabled: var(--button-tertiary-disabled);
+  --color-button-outlined-default: var(--button-outlined-default);
+  --color-button-outlined-hover: var(--button-outlined-hover);
+  --color-button-outlined-pressed: var(--button-outlined-pressed);
+  --color-button-outlined-disabled: var(--button-outlined-disabled);
+  --color-input-primary: var(--input-primary);
+  --color-input-secondary: var(--input-secondary);
+  --color-glass-fill-subtle: var(--glass-fill-subtle);
+  --color-glass-border-subtle: var(--glass-border-subtle);
+  --color-glass-divider: var(--glass-divider);
+}
+
+@property --count-up-value {
+  syntax: "<integer>";
+  initial-value: 0;
+  inherits: false;
+}
+
+@keyframes count-up {
+  to {
+    --count-up-value: var(--count-up-to);
+  }
+}
+
+@keyframes rank-roll {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(calc(var(--rank-digit) * -10%));
+  }
+}
+
+@keyframes stream-in {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes shimmer-text {
+  from {
+    background-position: 150%;
+  }
+  to {
+    background-position: -50%;
+  }
+}
+
+@keyframes glow-dot-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+}
+
+@keyframes glow-dot-halo {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes flash-positive {
+  0%,
+  20% {
+    color: var(--content-positive);
+  }
+}
+
+@keyframes shake {
+  10%,
+  90% {
+    transform: translateX(-2px);
+  }
+  20%,
+  80% {
+    transform: translateX(4px);
+  }
+  30%,
+  50%,
+  70% {
+    transform: translateX(-6px);
+  }
+  40%,
+  60% {
+    transform: translateX(6px);
+  }
+}
+
+@keyframes flash-negative {
+  0%,
+  20% {
+    color: var(--content-negative);
+  }
+}
+
+@keyframes chart-reveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes balance-swap {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.collapsible-content {
+  height: var(--collapsible-panel-height);
+  transition: height 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.collapsible-content[data-starting-style],
+.collapsible-content[data-ending-style] {
+  height: 0;
+}
+
+.collapsible-content[hidden]:not([hidden="until-found"]) {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .collapsible-content {
+    transition: none;
+  }
+}
+
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--content-primary);
+  caret-color: var(--content-primary);
+  transition: background-color 9999999s ease-in-out 0s;
+}
