@@ -9,7 +9,9 @@ interface QueryBoundaryProps {
 
 export function QueryBoundary({ fallback, errorFallback, children }: QueryBoundaryProps) {
   return (
-    <ErrorBoundary {...(errorFallback ? { FallbackComponent: errorFallback } : { fallback: null })}>
+    <ErrorBoundary
+      onError={(error) => console.error("[QueryBoundary]", error)}
+      {...(errorFallback ? { FallbackComponent: errorFallback } : { fallback: null })}>
       <Suspense fallback={fallback}>{children}</Suspense>
     </ErrorBoundary>
   );

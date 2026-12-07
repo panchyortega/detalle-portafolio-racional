@@ -1,11 +1,14 @@
+import { useMemo } from "react";
 import { useScenario } from "@/scenario/store";
 import { bannersFor } from "@/scenario/data";
 
 export function useBanners(placement: string) {
   const state = useScenario((s) => s);
-  return { data: bannersFor(state, placement) };
+  return useMemo(() => ({ data: bannersFor(state, placement) }), [state, placement]);
 }
 
+const DISMISS = { mutate: (_id: string) => {} };
+
 export function useDismissBanner() {
-  return { mutate: (_id: string) => {} };
+  return DISMISS;
 }
